@@ -1,0 +1,357 @@
+/* 기본 설정 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  padding: 30px;
+}
+
+/* 화면 전환 */
+#start-screen {
+  display: block;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+#quiz-screen, #result-screen {
+  display: none;
+}
+
+#start-screen.active {
+  display: block;
+}
+
+#quiz-screen.active, #result-screen.active {
+  display: block;
+}
+
+/* 시작 화면 */
+#start-screen h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+#start-screen p {
+  text-align: center;
+  color: #666;
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+}
+
+.difficulty-select button {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  margin: 15px 0;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.difficulty-select button:hover {
+  transform: translateY(-5px);
+}
+
+.btn {
+  background: #4CAF50;
+  color: white;
+  font-weight: bold;
+}
+
+.btn.medium {
+  background: #FF9800;
+}
+
+.btn.hard {
+  background: #F44336;
+}
+
+/* 퀴즈 화면 */
+#quiz-screen .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 30px;
+}
+
+.difficulty-title {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.score-box {
+  background: #667eea;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 1.5rem;
+}
+
+.question-area {
+  min-height: 400px;
+}
+
+#question-text {
+  text-align: center;
+  padding: 30px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: #333;
+}
+
+.image-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* 이미지 (그림 이모지) */
+.image-card {
+  font-size: 4.5rem;
+  text-align: center;
+  padding: 24px;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #eef1ff, #f8eaff);
+  border-radius: 20px;
+  border: 2px dashed #c5c9f0;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn-row button {
+  width: 200px;
+  height: 70px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-row button:hover {
+  transform: scale(1.05);
+}
+
+.hint-btn {
+  background: #FFB300;
+  color: #3a2a00;
+  font-weight: bold;
+}
+
+/* 힌트 표시 */
+.hint-box {
+  display: none;
+  margin-top: 16px;
+  padding: 16px;
+  background: #fff8e1;
+  border-radius: 12px;
+  border: 1px solid #ffe082;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #5d4037;
+}
+
+.btn.correct {
+  background: #4CAF50;
+  color: white;
+}
+
+.btn.wrong {
+  background: #F44336;
+  color: white;
+}
+
+/* 정답 설명 (처음엔 숨김) */
+.explanation {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: #e8f5e9;
+  border-radius: 15px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.answer-word {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+/* 상단 헤더 */
+.back-btn {
+  border: none;
+  background: #e0e0e0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#progress {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #667eea;
+}
+
+/* 문제 번호 이동 */
+.navigation {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.number-grid {
+  order: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+#prev-btn { order: 2; }
+#next-btn { order: 3; margin-left: auto; }
+
+.num-btn {
+  padding: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f5f5f5;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.num-btn:hover {
+  background: #e3e7ff;
+}
+
+.num-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+  font-weight: bold;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-arrow {
+  padding: 16px 28px;
+  border: none;
+  border-radius: 12px;
+  background: #667eea;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-arrow:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* 결과 화면 */
+#result-screen h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.ranking {
+  text-align: center;
+  padding: 30px;
+  background: #fff3e0;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+/* 애니메이션 효과 */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.screen.active {
+  animation: popIn 0.3s ease-out;
+}
+
+/* 터치 지원 */
+@media (max-width: 768px) {
+  #app {
+    padding: 20px;
+  }
+  
+  .image-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .btn-row button {
+    width: 50%;
+  }
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  #app {
+    padding: 15px;
+  }
+  
+  #question-text {
+    font-size: 1.2rem;
+  }
+}

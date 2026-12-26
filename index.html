@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>초등학생 넌센스 퀴즈</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 시작 화면 -->
+    <div id="start-screen" class="screen">
+      <h1>🧠 넌센스 퀴즈 Challenge! 🧩</h1>
+      <p>초등학생을 위한 재미있는 퀴즈입니다!</p>
+
+      <div class="difficulty-select">
+        <h2>난이도 선택하기</h2>
+        <button class="btn" onclick="startQuiz('easy')">🟢 쉬운 문제 (1-2 학년)</button>
+        <button class="btn medium" onclick="startQuiz('medium')">🟡 중급 문제 (3-4 학년)</button>
+        <button class="btn hard" onclick="startQuiz('hard')">🔴 어려운 문제 (5-6 학년)</button>
+      </div>
+    </div>
+
+    <!-- 퀴즈 화면 -->
+    <div id="quiz-screen" class="screen hidden">
+      <div class="header">
+        <button class="back-btn" onclick="showStartScreen()">← 난이도 선택</button>
+        <h2 id="difficulty-title"></h2>
+        <span id="progress">1 / 30</span>
+      </div>
+
+      <div class="question-area">
+        <!-- 이미지 (그림 이모지 일러스트) -->
+        <div id="image-card" class="image-card"></div>
+
+        <p id="question-text" style="font-size: 1.5rem; margin: 20px 0;">질문 여기에 표시됨</p>
+
+        <div class="btn-row">
+          <button class="btn hint-btn" onclick="toggleHint()">💡 힌트 보기</button>
+          <button class="btn correct" onclick="revealAnswer()">✅ 정답 확인</button>
+        </div>
+
+        <!-- 힌트 표시 (처음엔 숨김) -->
+        <div id="hint-box" class="hint-box"></div>
+
+        <!-- 정답 표시 (처음엔 숨김) -->
+        <div id="answer-explanation" class="explanation">
+          <h3>💡 정답</h3>
+          <p id="explanation-text"></p>
+        </div>
+      </div>
+
+      <!-- 문제 번호 이동 -->
+      <div class="navigation">
+        <button class="nav-arrow" id="prev-btn" onclick="prevQuestion()">◀ 이전</button>
+        <div id="number-grid" class="number-grid"></div>
+        <button class="nav-arrow" id="next-btn" onclick="nextQuestion()">다음 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
